@@ -11,12 +11,16 @@ const string filename = "../../data/sample.mp4";
 int main()
 {
     VideoCapture video(filename);
-    Mat frame; 
+    if (!video.isOpened()) {
+        cout << "Could not open " + filename;
+        return -1;
+    }
+    Mat frame;
     namedWindow("Video display", WINDOW_AUTOSIZE);
     for (;;) {
         video >> frame;
         imshow("Video display", frame);
-        char c = (char)waitKey((int)(1000/30);
+        char c = (char)waitKey((int)(1000 / 30));
         if (c == 27) break;
     }
     return 0;
