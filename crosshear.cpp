@@ -6,7 +6,7 @@
 using namespace cv;
 using namespace std;
 
-const string filename = "../../data/sample.mp4";
+const string filename = "C:/Users/danie/source/repos/crosshear/data/sample.mp4";
 
 int main()
 {
