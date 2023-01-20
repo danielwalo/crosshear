@@ -25,27 +25,44 @@ Mat frame, frame_crop, frame_hsv, frame_threshold, frame_detected;
 int frame_width, frame_height;
 
 SimpleBlobDetector::Params params;
-Ptr<FeatureDetector> detector;
+Ptr<SimpleBlobDetector> detector;
 vector<KeyPoint> keypoints;
 
 int main() {
+	params.filterByColor = true;
 	params.blobColor = 255;
+	params.filterByArea = false;
+	params.filterByArea = false;
+	params.filterByCircularity = false;
+	params.filterByConvexity = false;
+	params.filterByInertia = false;
 	detector = SimpleBlobDetector::create(params);
-	frame = imread("C:/Users/danie/source/repos/crosshear/data/sample.png");
+	
+	VideoCapture cap("C:/Users/danie/source/repos/crosshear/data/sample.mp4");
+	
+	cap >> frame;
 	frame_height = frame.size().height;
 	frame_width = frame.size().width;
-	frame_crop = frame(
-		Range(
-			(frame_height / 2) - 200,
-			(frame_height / 2) + 200
-		),
-		Range(
-			(frame_width / 2) - 200,
-			(frame_width / 2) + 200
-		)
-	);
-	cvtColor(frame_crop, frame_hsv, COLOR_BGR2HSV);
-	inRange(frame_hsv, Scalar(low_h, low_s, low_v), Scalar(high_h, high_s, high_v), frame_threshold);
-	detector->detect(frame_threshold, keypoints);
+	for (;;) {
+		cap >> frame;
+		frame_crop = frame(
+			Range(
+				(frame_height / 2) - 200,
+				(frame_height / 2) + 200
+			),
+			Range(
+				(frame_width / 2) - 200,
+				(frame_width / 2) + 200
+			)
+		);
+		cvtColor(frame_crop, frame_hsv, COLOR_BGR2HSV);
+		inRange(frame_hsv, Scalar(low_h, low_s, low_v), Scalar(high_h, high_s, high_v), frame_threshold);
+		detector->detect(frame_threshold, keypoints);
+		
+		if (keypoints.size()) {
+			cout << keypoints[0].pt.x << " x " << keypoints[0].pt.y << endl;
+		}
+		waitKey(1000 / 30);
+	}
 	return 0;
 }
