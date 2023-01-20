@@ -20,14 +20,17 @@ int low_h = 0,
 	low_v = 128,
 	high_v = 196;
 
-Mat frame, frame_crop, frame_hsv, frame_threshold;
+Mat frame, frame_crop, frame_hsv, frame_threshold, frame_detected;
 
 int frame_width, frame_height;
 
-SimpleBlobDetector detector;
+SimpleBlobDetector::Params params;
+Ptr<FeatureDetector> detector;
 vector<KeyPoint> keypoints;
 
 int main() {
+	params.blobColor = 255;
+	detector = SimpleBlobDetector::create(params);
 	frame = imread("C:/Users/danie/source/repos/crosshear/data/sample.png");
 	frame_height = frame.size().height;
 	frame_width = frame.size().width;
@@ -43,11 +46,6 @@ int main() {
 	);
 	cvtColor(frame_crop, frame_hsv, COLOR_BGR2HSV);
 	inRange(frame_hsv, Scalar(low_h, low_s, low_v), Scalar(high_h, high_s, high_v), frame_threshold);
-
-	detector.detect(frame_threshold, keypoints);
-
-	namedWindow("Image display", WINDOW_AUTOSIZE);
-	imshow("Image display", frame_threshold);
-	waitKey(0);
+	detector->detect(frame_threshold, keypoints);
 	return 0;
 }
