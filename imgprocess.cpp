@@ -18,6 +18,7 @@ int low_h = 0,
 
 Mat frame_crop, frame_hsv, frame_threshold;
 
+VideoCapture ImageProcessing::captureDevice;
 SimpleBlobDetector::Params params;
 Ptr<SimpleBlobDetector> detector;
 vector<KeyPoint> keypoints;
@@ -26,6 +27,10 @@ float getGridPoint(float point, int ratio) {
 	float newPoint = point-(ratio/2);
 	if (newPoint) return newPoint / (ratio/2);
 	else return 0;
+}
+
+void ImageProcessing::loadVideo(string filename) {
+	ImageProcessing::captureDevice.open(filename);
 }
 
 ImageProcessing::Target ImageProcessing::getTarget(Mat frame) {

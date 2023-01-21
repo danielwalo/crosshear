@@ -18,9 +18,6 @@
     <ClCompile Include="crosshear.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="camera.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="imgprocess.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

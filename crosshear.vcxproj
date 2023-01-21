@@ -133,7 +133,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="camera.cpp" />
     <ClCompile Include="crosshear.cpp" />
     <ClCompile Include="imgprocess.cpp" />
   </ItemGroup>
