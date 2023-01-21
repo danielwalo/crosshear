@@ -135,6 +135,10 @@
   <ItemGroup>
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="crosshear.cpp" />
+    <ClCompile Include="imgprocess.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="imgprocess.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
